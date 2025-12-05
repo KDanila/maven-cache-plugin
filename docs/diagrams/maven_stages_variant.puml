@@ -1,0 +1,26 @@
+@startuml
+title Maven Stages Variants with Cache
+
+start
+:Goals selected;
+if (cache disabled?) then (yes)
+  :Standard build;
+  stop
+else (no)
+  :afterProjectsRead;
+  if (hasCache?) then (hit)
+    :restore target;
+  else (miss)
+    :register for upload;
+  endif
+  :build phases (compile/test/package/install);
+  if (restored?) then (yes)
+    :skip upload;
+  else (no)
+    :upload with TTL;
+  endif
+endif
+stop
+
+@enduml
+

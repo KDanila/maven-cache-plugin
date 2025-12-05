@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Build and test
+        run: mvn -B -ntp verify
+      - name: Package
+        run: mvn -B -ntp -DskipTests package
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-cache-extension-jar
+          path: target/*.jar
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component-set>
+  <components>
+    <component>
+      <role>org.apache.maven.AbstractMavenLifecycleParticipant</role>
+      <role-hint>cache-extension</role-hint>
+      <implementation>io.buildscape.mavencash.plugin.MavenCacheExtension</implementation>
+    </component>
+  </components>
+  </component-set>
+

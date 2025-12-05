@@ -1,0 +1,45 @@
+# Maven build output
+target/
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and reports
+*.log
+logs/
+surefire-reports/
+failsafe-reports/
+test-output/
+
+# Coverage
+jacoco.exec
+jacoco/
+coverage/
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Artifacts
+*.jar
+*.war
+*.ear
+
+# Env files
+.env
+
+# Example mock cache store
+examples/minimal/mock-cache/
+

@@ -1,0 +1,27 @@
+@startuml
+title Maven Cache Extension - Sequence
+
+actor Developer
+participant "Maven" as Maven
+participant "MavenCacheExtension" as Ext
+participant "RedisCacheClient" as Redis
+
+Developer -> Maven: mvn clean install
+Maven -> Ext: afterProjectsRead(session)
+Ext -> Ext: calculateHash(project)
+Ext -> Redis: hasCache(key)
+Redis --> Ext: hit/miss
+alt Cache Hit
+  Ext -> Redis: downloadCache(key, target)
+  Redis --> Ext: target restored
+  Ext -> Ext: mark project restored
+else Cache Miss
+  Ext -> Ext: register for upload
+end
+
+Maven -> Ext: afterSessionEnd(session)
+Ext -> Redis: uploadCache(key, target) [non-restored]
+Redis --> Ext: stored with TTL
+Ext -> Redis: close()
+@enduml
+

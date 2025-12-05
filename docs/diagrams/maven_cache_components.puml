@@ -1,0 +1,25 @@
+@startuml
+title Maven Cache Components
+
+package "Build Machine" {
+  [Developer CLI]
+  [Maven]
+  [MavenCacheExtension]
+}
+
+node "Redis" {
+  [Keys: groupId:artifactId:hash]
+}
+
+[Developer CLI] --> [Maven]
+[Maven] --> [MavenCacheExtension]
+[MavenCacheExtension] --> [Redis]: GET/SET(EX)
+
+note right of [Redis]
+TTL: cache.redis.ttlSeconds
+Pool: JedisPool
+Mock: JedisMock
+end note
+
+@enduml
+
